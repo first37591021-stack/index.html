@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090b">
 <title>HANMUK // CLASSIFIED ARCHIVE</title>
+
+<!-- Open Graph: 외부 링크 미리보기 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HANMUK ARCHIVE">
+  <meta property="og:title" content="HANMUK ARCHIVE">
+  <meta property="og:description" content="한묵 세계관 아카이브">
+  <meta property="og:url" content="https://first37591021-stack.github.io/index.html/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/first37591021-stack/1/refs/heads/main/1.png">
+  <meta property="og:image:alt" content="HANMUK ARCHIVE — 한묵 세계관 아카이브">
+  <meta property="og:image:type" content="image/png">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HANMUK ARCHIVE">
+  <meta name="twitter:description" content="한묵 세계관 아카이브">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/first37591021-stack/1/refs/heads/main/1.png">
+  
 <style>
 :root{
   --bg:#09090b;--panel:#111114;--panel2:#17171b;--line:#30272a;
@@ -104,32 +121,6 @@ h2{font:400 clamp(30px,4vw,46px)/1.2 var(--serif);margin:10px 0 0;letter-spacing
  .section-head{align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
-
-.worldview-link {
-  display: block;
-  width: 100%;
-  max-width: 700px;
-  margin: 30px auto;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  transition: border-color .3s ease, opacity .3s ease;
-}
-
-.worldview-link img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform .4s ease;
-}
-
-.worldview-link:hover {
-  border-color: var(--red2);
-}
-
-.worldview-link:hover img {
-  transform: scale(1.015);
-}
-
 </style>
 </head>
 <body>
@@ -252,21 +243,16 @@ h2{font:400 clamp(30px,4vw,46px)/1.2 var(--serif);margin:10px 0 0;letter-spacing
   <div class="notice">ANALYST REMARK // 구원의 명분 뒤에 감춰진 설계와 통제의 구조를 주시할 것. 본 기록은 외부 유출을 엄격히 금한다.<br>DOCUMENT CLASSIFICATION : RESTRICTED · FILE STATUS : ACTIVE · LAST UPDATED : 2026.12</div>
 </section>
 </main>
-
-<a
-  href="https://first37591021-stack.github.io/index.html/"
-  class="worldview-link"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="한묵 세계관 확인하기"
->
-  <img
-    src="https://raw.githubusercontent.com/first37591021-stack/1/refs/heads/main/1.png"
-    alt="세계관 확인하기 — HANMUK ARCHIVE"
-    loading="lazy"
-  >
-</a>
-
-<footer class="footer">
-  HANMUK ARCHIVE © 2026 · FICTIONAL WORLD DATABASE
-</footer>
+<footer class="footer">HANMUK ARCHIVE © 2026 · FICTIONAL WORLD DATABASE</footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
